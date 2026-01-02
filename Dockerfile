@@ -1,23 +1,24 @@
-# Используем официальный Python образ
-FROM python:3.11-slim
+FROM python:3.10-slim
 
-# Устанавливаем рабочую директорию
 WORKDIR /app
 
-# Устанавливаем зависимости системы (если нужны)
+# Установка системных зависимостей
 RUN apt-get update && apt-get install -y \
     gcc \
     && rm -rf /var/lib/apt/lists/*
 
-# Копируем файл зависимостей
+# Копирование зависимостей
 COPY requirements.txt .
 
-# Устанавливаем Python зависимости
+# Установка Python зависимостей
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Копируем исходный код
-COPY src/ ./src/
-COPY .env .
+# Копирование исходного кода
+COPY bot.py .
 
-# Запускаем бота
-CMD ["python", "src/bot.py"]
+# Создание не-root пользователя для безопасности
+RUN useradd -m -u 1000 botuser && chown -R botuser:botuser /app
+USER botuser
+
+# Запуск бота
+CMD ["python", "bot.py"]

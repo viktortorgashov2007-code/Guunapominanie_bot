@@ -3,11 +3,9 @@ version: "3.8"
 services:
   telegram-bot:
     build: .
-    container_name: telegram-bot
-    restart: unless-stopped
-    env_file:
-      - .env
+    container_name: telegram-reminder-bot
+    restart: always
     environment:
-      - PYTHONUNBUFFERED=1
+      - TZ=Europe/Moscow
     volumes:
-      - ./logs:/app/logs
+      - ./data:/app/data:rw

@@ -1,2 +1,1 @@
-pyTelegramBotAPI==4.20.0
-python-dotenv==1.0.0
+pytelegrambotapi==4.23.0
